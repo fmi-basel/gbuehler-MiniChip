@@ -28,7 +28,7 @@ suppressPackageStartupMessages({
   library(dplyr)
   library(BSgenome.Mmusculus.UCSC.mm10)
   #library(TxDb.Mmusculus.UCSC.mm10.knownGene)
-  library(TxDb.Mmusculus.UCSC.mm10.ensGene)
+  library(TxDb.Mmusculus.UCSC.mm10.knownGene)
   library(EnsDb.Mmusculus.v79)
 })
 ```
@@ -189,7 +189,7 @@ Then we can split the epaks into those that overlap a promoter and those that do
 ```{r, fig.height=5, fig.width=10, message = FALSE}
 #select peaks that overlap a TSS (+/- 1kb)
 #txdb=loadDb("/tungstenfs/scratch/gbuehler/michi/Annotations/GENCODE/Mouse/release_M23/gencode.vM23.annotation.txdb.sqlite")
-txdb=TxDb.Mmusculus.UCSC.mm10.ensGene
+txdb=TxDb.Mmusculus.UCSC.mm10.knownGene
 TSSs <- promoters(txdb,upstream=1000,downstream=1000)
 summit_TSS_overlap <- overlapsAny(summits,TSSs)
 summit_TSS_overlap_names <- names(summits[summit_TSS_overlap == TRUE])
